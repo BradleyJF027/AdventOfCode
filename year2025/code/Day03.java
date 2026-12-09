@@ -8,7 +8,7 @@ import java.io.IOException;
 public class Day03 {
     public static void main (String[] args) {
         part1();
-        // part2();
+        part2();
     }
 
     public static void part1() {
@@ -34,11 +34,40 @@ public class Day03 {
                 }
                 total += highest;
             }
+            System.out.println("Part 1 Answer:");
             System.out.println("Total is: " + total);
         }
         catch (IOException e) {
             e.printStackTrace();
         }
     }
-    
+
+    public static void part2() {
+        File inputDoc = new File("year2025/input/day03input.txt");
+        long total = 0;
+        try (BufferedReader reader = new BufferedReader(new FileReader(inputDoc))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                StringBuilder result = new StringBuilder();
+                int removals = line.length() - 12;
+
+                for (int i = 0; i < line.length(); i++) {
+                    char digit = line.charAt(i);
+                    while (result.length() > 0 && removals > 0 && result.charAt(result.length() - 1) < digit) {
+                        result.deleteCharAt(result.length() - 1);
+                        removals--;
+                    }
+                    result.append(digit);
+                }
+                result.setLength(12);
+                long highest = Long.parseLong(result.toString());
+                total += highest;
+            }
+            System.out.println("Part 2 Answer:");
+            System.out.println("Total is: " + total);
+        }
+        catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 }
